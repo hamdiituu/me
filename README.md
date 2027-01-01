@@ -15,7 +15,9 @@ My personal page: [hamdiituu.github.io/me](https://hamdiituu.github.io/me/)
 ## Websites
 
 - [cvmakes.com](https://cvmakes.com): free online resume builder
-- [legiflare.com](https://legiflare.com): free hosting for privacy policies and terms
+- [legiflare.com](https://legiflare.com): privacy policies and terms written with AI and hosted for free
+- [wirepad.app](https://wirepad.app): draw wireframes and turn them into AI prompts
+- [mewho.party](https://mewho.party): friendship quizzes and live party games
 
 ## Development
 

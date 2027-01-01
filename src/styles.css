@@ -116,6 +116,27 @@ h3 {
   white-space: nowrap;
 }
 
+.sites {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 20px;
+  list-style: none;
+}
+
+.site {
+  display: block;
+}
+
+.site img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
 footer {
   margin-top: 40px;
 }
@@ -132,5 +153,9 @@ footer {
 
   .stores {
     grid-column: 2;
+  }
+
+  .sites {
+    grid-template-columns: 1fr;
   }
 }

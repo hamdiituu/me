@@ -1,8 +1,12 @@
 import cura from "./assets/cura.jpg";
 import cvmakes from "./assets/cvmakes.jpg";
+import cvmakesSite from "./assets/cvmakes-site.jpg";
 import dialoglearn from "./assets/dialoglearn.jpg";
 import focus25 from "./assets/focus25.jpg";
+import legiflareSite from "./assets/legiflare-site.jpg";
+import mewhoSite from "./assets/mewho-site.jpg";
 import notepen from "./assets/notepen.jpg";
+import wirepadSite from "./assets/wirepad-site.jpg";
 
 const appStore = (id) => `https://apps.apple.com/app/id${id}`;
 const googlePlay = (id) => `https://play.google.com/store/apps/details?id=${id}`;
@@ -46,11 +50,25 @@ export const websites = [
   {
     name: "cvmakes.com",
     href: "https://cvmakes.com",
+    preview: cvmakesSite,
     description: "Free online resume builder with ATS-friendly templates.",
   },
   {
     name: "legiflare.com",
     href: "https://legiflare.com",
-    description: "Free hosting for privacy policies and terms of service.",
+    preview: legiflareSite,
+    description: "Create privacy policies and terms with AI, and host them for free.",
+  },
+  {
+    name: "wirepad.app",
+    href: "https://wirepad.app",
+    preview: wirepadSite,
+    description: "Draw app wireframes and turn them into prompts for AI coding tools.",
+  },
+  {
+    name: "mewho.party",
+    href: "https://mewho.party",
+    preview: mewhoSite,
+    description: "Friendship quizzes and live party games to play together.",
   },
 ];

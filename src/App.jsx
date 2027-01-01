@@ -49,12 +49,19 @@ function App() {
 
         <section aria-labelledby="websites">
           <h2 id="websites">Websites</h2>
-          <ul className="list">
+          <ul className="sites">
             {websites.map((site) => (
-              <li key={site.name} className="site">
-                <h3>
-                  <a href={site.href}>{site.name}</a>
-                </h3>
+              <li key={site.name}>
+                <a className="site" href={site.href}>
+                  <img
+                    src={site.preview}
+                    alt={`Home page of ${site.name}`}
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                  />
+                  <h3>{site.name}</h3>
+                </a>
                 <p>{site.description}</p>
               </li>
             ))}
