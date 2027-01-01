@@ -1,64 +1,28 @@
-# hamdi-landing
+# Hamdi Tuğ
 
-Kisisel landing page projesi. Bu sayfa sadece urun vitrinini ve GitHub public proje listesini gosterir.
+My personal page: [hamdiituu.github.io/me](https://hamdiituu.github.io/me/)
 
-## Ozellikler
-- GitHub benzeri yerlesim: ust bar, sol profil sidebar, sag icerik alani.
-- Urun kartlari: `cvmakes.com`, `adres100.com`, `legiflare.com`.
-- Urunlerde iframe preview yok, statik gorsel kullanilir.
-- Light / dark tema destegi.
-- 10 dil destegi: `tr`, `en`, `de`, `fr`, `es`, `it`, `pt`, `ru`, `ar`, `ja`.
-- GitHub alaninda sadece public repolar listelenir.
-- README icerigi uygulama icinde gosterilmez.
-- GitHub API cagrisi yapilmaz; token gerekmez.
-- Repo listesi tek seferlik snapshot dosyasindan okunur: `src/data/githubReposSnapshot.json`.
+## Mobile apps
 
-## Teknoloji
-- React 18
-- Vite 5
+| App | What it does | Get it |
+|---|---|---|
+| **Notepen** | Handwritten notes, sketches and planning on iPad and iPhone | [App Store](https://apps.apple.com/app/id6816737179) |
+| **Focus25** | A calm Pomodoro timer with a melting candle | [App Store](https://apps.apple.com/app/id6827022181) · [Google Play](https://play.google.com/store/apps/details?id=com.hamdi.focus25) |
+| **CV Makes** | An AI resume builder with an ATS score check | [App Store](https://apps.apple.com/app/id6761494635) · [Google Play](https://play.google.com/store/apps/details?id=com.hamditugmobil.cvmakesmobile) |
+| **Dialog Learn** | Learn English through everyday conversations | [App Store](https://apps.apple.com/app/id6852718091) |
+| **Cura** | Medication reminders and daily tracking | [App Store](https://apps.apple.com/app/id6762407851) |
 
-## Kurulum ve Calistirma
+## Websites
+
+- [cvmakes.com](https://cvmakes.com): free online resume builder
+- [legiflare.com](https://legiflare.com): free hosting for privacy policies and terms
+
+## Development
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Build
-```bash
-npm run build
-npm run preview
-```
-
-## GitHub Pages Yayin
-Bu proje `hamdiituu/me` reposu icin GitHub Pages'e gore ayarlandi.
-
-- Vite `base` path otomatik olarak `/me/` olacak sekilde ayarlandi.
-- Otomatik deploy workflow dosyasi eklendi: `.github/workflows/deploy-pages.yml`.
-- Uygulama adresi: `https://hamdiituu.github.io/me/`
-
-Gerekli repository ayari:
-1. GitHub'da `me` reposuna gir.
-2. `Settings > Pages` ac.
-3. `Build and deployment` bolumunde `Source` olarak `GitHub Actions` sec.
-4. `main` veya `master` branch'e push yap.
-
-## Klasor Yapisi
-```text
-src/
-  assets/                  # urun preview gorselleri
-  components/              # sayfa bolumleri ve kartlar
-  data/
-    content.js             # metinler, diller, urun icerigi
-    githubReposSnapshot.json
-  utils/helpers.js
-  App.jsx
-```
-
-## GitHub Repo Snapshot Guncelleme
-Snapshot kaynagi:
-- `https://github.com/hamdiituu?tab=repositories`
-
-Guncelleme adimi:
-1. `src/data/githubReposSnapshot.json` dosyasini yeni public repo listesiyle degistir.
-2. `fork: false` ve `private: false` formatini koru.
-3. `npm run build` ile dogrula.
+Apps and websites are listed in `src/content.js`. Every push to `main` publishes
+the page to GitHub Pages.
