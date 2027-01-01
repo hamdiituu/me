@@ -1,114 +1,77 @@
-import { useEffect, useMemo, useState } from "react";
-import SiteHeader from "./components/SiteHeader";
-import ProfileSidebar from "./components/ProfileSidebar";
-import HeroSection from "./components/HeroSection";
-import ProductsSection from "./components/ProductsSection";
-import ProjectsSection from "./components/ProjectsSection";
-import SiteFooter from "./components/SiteFooter";
-import cvmakesPreview from "./assets/cvmakes-preview.png";
-import adres100Preview from "./assets/adres100-preview.png";
-import legiflarePreview from "./assets/legiflare-preview.png";
-import githubReposSnapshot from "./data/githubReposSnapshot.json";
-import {
-  localeOptions,
-  productCatalog,
-  translations,
-} from "./data/content";
-import {
-  getInitialLanguage,
-  getInitialTheme,
-  sortRepos,
-} from "./utils/helpers";
+import { apps, websites } from "./content";
 
-const productPreviewByKey = {
-  cvmakes: cvmakesPreview,
-  adres100: adres100Preview,
-  legiflare: legiflarePreview,
-};
-
-function getLocalizedText(language) {
-  const english = translations.en;
-  const current = translations[language] || english;
-
-  return {
-    ...english,
-    ...current,
-    productText: {
-      ...english.productText,
-      ...(current.productText || {}),
-    },
-  };
+function StoreLink({ href, store, app }) {
+  return (
+    <a className="store-link" href={href} aria-label={`${app} on ${store}`}>
+      {store}
+    </a>
+  );
 }
 
 function App() {
-  const [theme, setTheme] = useState(getInitialTheme);
-  const [language, setLanguage] = useState(getInitialLanguage);
-  const [repos] = useState(() => sortRepos(githubReposSnapshot));
-  const repoState = {
-    loading: false,
-    hasError: false,
-    errorKey: "repoError",
-  };
-
-  const t = useMemo(() => getLocalizedText(language), [language]);
-
-  const localizedProducts = useMemo(
-    () =>
-      productCatalog.map((product) => {
-        const translated = t.productText[product.key] || translations.en.productText[product.key];
-        return {
-          ...product,
-          summary: translated.summary,
-          focus: translated.focus,
-          previewImage: productPreviewByKey[product.key],
-        };
-      }),
-    [t],
-  );
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    window.localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    window.localStorage.setItem("language", language);
-  }, [language]);
-
   return (
-    <div className="page-shell">
-      <main className="layout">
-        <SiteHeader
-          t={t}
-          language={language}
-          localeOptions={localeOptions}
-          theme={theme}
-          onLanguageChange={setLanguage}
-          onThemeToggle={() => setTheme((current) => (current === "light" ? "dark" : "light"))}
+    <div className="page">
+      <header className="intro">
+        <img
+          className="avatar"
+          src="https://avatars.githubusercontent.com/hamdiituu?size=160"
+          alt=""
+          width="72"
+          height="72"
         />
-
-        <div className="github-shell">
-          <ProfileSidebar
-            t={t}
-            productCount={localizedProducts.length}
-            repoCount={repos.length}
-          />
-
-          <section className="main-feed">
-            <HeroSection t={t} />
-            <ProductsSection t={t} products={localizedProducts} />
-            <ProjectsSection
-              t={t}
-              repos={repos}
-              repoState={repoState}
-              language={language}
-            />
-            <SiteFooter t={t} />
-          </section>
+        <div>
+          <h1>Hamdi Tuğ</h1>
+          <p>I build mobile apps and web products.</p>
         </div>
+      </header>
+
+      <main>
+        <section aria-labelledby="apps">
+          <h2 id="apps">Mobile apps</h2>
+          <ul className="list">
+            {apps.map((app) => (
+              <li key={app.name} className="app">
+                <img className="app-icon" src={app.icon} alt="" width="56" height="56" />
+                <div className="app-text">
+                  <h3>{app.name}</h3>
+                  <p>{app.description}</p>
+                </div>
+                <div className="stores">
+                  <StoreLink href={app.appStore} store="App Store" app={app.name} />
+                  {app.googlePlay && (
+                    <StoreLink href={app.googlePlay} store="Google Play" app={app.name} />
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="websites">
+          <h2 id="websites">Websites</h2>
+          <ul className="sites">
+            {websites.map((site) => (
+              <li key={site.name}>
+                <a className="site" href={site.href}>
+                  <img
+                    src={site.preview}
+                    alt={`Home page of ${site.name}`}
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                  />
+                  <h3>{site.name}</h3>
+                </a>
+                <p>{site.description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
+
+      <footer>
+        <a href="https://github.com/hamdiituu">GitHub</a>
+      </footer>
     </div>
   );
 }
